@@ -119,7 +119,7 @@ Pick one in the config flow (and change it later under *Configure*):
 
 | Profile | Shape |
 | --- | --- |
-| `philips` | Dim and red for a long time, strong surge at the end |
+| `philips` | Starts at the lowest level, steady climb, ends amber (~2500K) |
 | `gentle` | Smooth ramp, no last-minute surge, warm to the end |
 | `daylight` | Usable light early, ends near white — for dark mornings |
 

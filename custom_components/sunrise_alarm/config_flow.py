@@ -38,7 +38,7 @@ from .const import (
 from .sunrise import PROFILES
 
 _PROFILE_LABELS = {
-    "philips": "Philips-inspired (dim and red for long, surge at the end)",
+    "philips": "Philips-inspired (lowest start, steady climb, ends amber)",
     "gentle": "Gentle (smooth ramp, warm to the end)",
     "daylight": "Daylight (bright early, ends near white)",
 }
