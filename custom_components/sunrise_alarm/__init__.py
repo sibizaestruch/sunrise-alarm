@@ -14,6 +14,7 @@ from homeassistant.const import (
     ATTR_ENTITY_ID,
     SERVICE_TURN_OFF,
     SERVICE_TURN_ON,
+    STATE_ON,
     STATE_UNAVAILABLE,
     Platform,
 )
@@ -289,7 +290,12 @@ class SunriseAlarm:
                 _LOGGER.debug("%s: skipping unavailable light %s", self.name, entity_id)
                 continue
             data = {ATTR_ENTITY_ID: entity_id, "brightness_pct": brightness}
-            if state.attributes.get("supported_features", 0) & TRANSITION_SUPPORT:
+            # No transition from off: many lights power on at their previous
+            # level and fade from there, a bright flash before the sunrise.
+            if (
+                state.state == STATE_ON
+                and state.attributes.get("supported_features", 0) & TRANSITION_SUPPORT
+            ):
                 data["transition"] = UPDATE_INTERVAL  # smooth over the tick interval
             if COLOR_MODES & set(state.attributes.get("supported_color_modes") or ()):
                 data["rgb_color"] = list(rgb)

@@ -75,9 +75,17 @@ async def test_manual_sunrise_runs_to_full_brightness(
     assert bulb, "sunrise should send an immediate first update"
     assert bulb[0].data["brightness_pct"] == 1
     assert bulb[0].data["rgb_color"] == [255, 15, 0]
-    assert bulb[0].data["transition"] == 5
+    assert "transition" not in bulb[0].data  # from off: no fade from the old level
 
-    for _ in range(13):  # 65 seconds of 5 second ticks
+    hass.states.async_set(
+        "light.bedroom", "on", hass.states.get("light.bedroom").attributes
+    )
+    freezer.tick(timedelta(seconds=5))
+    async_fire_time_changed(hass)
+    await hass.async_block_till_done()
+    assert bulb[-1].data["transition"] == 5  # once on, ticks fade smoothly
+
+    for _ in range(12):  # 65 seconds of 5 second ticks
         freezer.tick(timedelta(seconds=5))
         async_fire_time_changed(hass)
         await hass.async_block_till_done()
