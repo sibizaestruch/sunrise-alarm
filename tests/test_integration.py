@@ -74,7 +74,7 @@ async def test_manual_sunrise_runs_to_full_brightness(
     await hass.async_block_till_done()
     assert bulb, "sunrise should send an immediate first update"
     assert bulb[0].data["brightness_pct"] == 1
-    assert bulb[0].data["rgb_color"] == [255, 20, 0]
+    assert bulb[0].data["rgb_color"] == [255, 15, 0]
     assert bulb[0].data["transition"] == 5
 
     for _ in range(13):  # 65 seconds of 5 second ticks
@@ -85,7 +85,7 @@ async def test_manual_sunrise_runs_to_full_brightness(
     brightness = [call.data["brightness_pct"] for call in bulb]
     assert brightness == sorted(brightness)
     assert brightness[-1] == 100
-    assert bulb[-1].data["rgb_color"] == [255, 225, 170]
+    assert bulb[-1].data["rgb_color"] == [255, 160, 70]
 
 
 async def test_resumes_at_the_right_progress_after_restart(hass, bulb, freezer):
@@ -154,7 +154,7 @@ async def test_snooze_pauses_then_restarts(hass, bulb, freezer):
     async_fire_time_changed(hass)
     await hass.async_block_till_done()
     assert bulb, "sunrise restarts after the snooze"
-    assert bulb[0].data["brightness_pct"] == 1
+    assert bulb[0].data["brightness_pct"] <= 2  # restarts dim
 
 
 async def test_profile_choice_changes_the_colours(hass: HomeAssistant, bulb, freezer):

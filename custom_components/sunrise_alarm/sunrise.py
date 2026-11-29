@@ -22,14 +22,15 @@ class Point:
 # Tune these against the real bulb; the points *are* the brightness curve, so
 # no separate easing function is needed.
 PROFILES: dict[str, tuple[Point, ...]] = {
-    # Philips-inspired: dim and red for a long time, strong surge at the end.
+    # Philips-inspired: starts at the lowest level, steady climb, ends amber
+    # (~2500K). Pair with a low max_brightness for a dark bedroom.
     "philips": (
-        Point(0.00, 1, (255, 20, 0)),
-        Point(0.15, 2, (255, 45, 0)),
-        Point(0.35, 8, (255, 90, 5)),
-        Point(0.55, 20, (255, 145, 25)),
-        Point(0.75, 45, (255, 190, 80)),
-        Point(1.00, 100, (255, 225, 170)),
+        Point(0.00, 1, (255, 15, 0)),
+        Point(0.20, 5, (255, 40, 0)),
+        Point(0.40, 15, (255, 70, 5)),
+        Point(0.60, 35, (255, 105, 20)),
+        Point(0.80, 65, (255, 135, 45)),
+        Point(1.00, 100, (255, 160, 70)),
     ),
     # Gentle: smoother ramp, no last-minute surge, stays warm to the end.
     "gentle": (
